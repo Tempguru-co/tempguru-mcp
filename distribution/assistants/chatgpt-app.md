@@ -15,8 +15,7 @@ Status: the original app was submitted 2026-06-10 as package **v1.0.0** through
 the previous Apps SDK form and the listing still shows that version. The MCP
 server behind it is scanned daily by OpenAI, so its tools have been updating on
 their own, but the listing metadata, skills, and version only change when a new
-ZIP is uploaded. See [CHATGPT-AUDIT-2026-11.md](../../CHATGPT-AUDIT-2026-11.md)
-for the audit that produced this runbook.
+ZIP is uploaded.
 
 ---
 
