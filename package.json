@@ -27,6 +27,7 @@
     "sync:postman": "node scripts/sync-postman-examples.mjs",
     "check-rates": "node scripts/sync-rates.mjs --check",
     "check:agent-readiness": "node scripts/check-agent-readiness.mjs",
+    "check:internal-docs": "node scripts/check-internal-docs.mjs --self-test && node scripts/check-internal-docs.mjs",
     "check:live-discovery": "node scripts/check-live-discovery.mjs",
     "check:submissions": "node scripts/sync-postman-examples.mjs --check && node scripts/check-submissions.mjs"
   },

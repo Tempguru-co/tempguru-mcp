@@ -16,6 +16,20 @@ permissions:
   contents: read
 
 jobs:
+  # Public-repo gate: internal strategy documents (audits, gap analyses,
+  # roadmaps, competitor research) must never be committed. Two leaked in 2026
+  # and had to be purged from history. Needs no dependencies, so it is fast.
+  check-internal-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: 22
+      - run: npm run check:internal-docs
+
   check-submissions:
     runs-on: ubuntu-latest
     steps:
