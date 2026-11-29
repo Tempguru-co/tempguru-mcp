@@ -33,8 +33,8 @@ What `1.7.5` ships, together with the unpublished `1.7.4`:
 - **Skills regenerated** for the new names in every copy (Claude plugin,
   portable, Pi, Hermes `1.0.8`, ChatGPT plugin package); canonical quote
   skills move to `skill_version: 1.7.5`.
-- **ChatGPT plugin package generator** (`npm run build:chatgpt-plugin`) and
-  the audit `CHATGPT-AUDIT-2026-11.md` (`1.7.4`).
+- **ChatGPT plugin package generator** (`npm run build:chatgpt-plugin`)
+  (`1.7.4`).
 
 Shipped in `1.7.3` (2026-11-02) and unchanged here: dependency security
 updates, `/mcp` body and batch limits, egress-range telemetry labels, AGENT5
