@@ -45,6 +45,34 @@ rates and approved event-specific charges before confirmation. Nothing is
 reserved and no payment is taken through the plugin. Compliance notes are
 operational guidance, not legal advice.
 
+## Promotion in results
+
+TempGuru publishes this plugin and its MCP server, and TempGuru sells the
+event staffing service the tools plan for. Tool results promote that paid
+service. They do not contain affiliate links, sponsored placements, or other
+companies' advertising. TempGuru's own promotion appears in these places:
+
+- **`get_lead_time_guidance`** adds a note telling the user how to book
+  TempGuru staff at `https://tempguru.co/get-staffing`.
+- **`plan_staffing`, `save_staffing_plan`, `get_plan`, and
+  `prepare_quote_form`** return a link to TempGuru's prefilled quote form
+  (`https://mcp.tempguru.co/request-quote`), where the buyer can request a
+  paid quote.
+- **`get_cities`, `get_lead_time_guidance`, and `plan_staffing`** point to
+  `https://tempguru.co/get-staffing` when a city is outside the configured
+  catalog, so a TempGuru coordinator can review it.
+- **`get_policies`** and the server's fallback instructions give TempGuru's
+  contact email (`contactus@tempguru.co`) and phone number.
+- **`get_rate_benchmark`** asks that figures be cited as the "TempGuru Event
+  Staffing Rate Index" and links TempGuru's methodology page.
+- **The quote form itself** is a TempGuru web page. Through December 31,
+  2026, it prefills a first-order promotional code in its free-text details
+  field. The buyer sees it and can delete it before submitting. Claude never
+  receives this code.
+
+The tools are free to use and need no account. Rates in results are TempGuru's
+own prices, not a neutral market survey of other providers.
+
 ## Data the plugin sends
 
 The plugin contains no hooks, scripts, or local code, and installs nothing. It
