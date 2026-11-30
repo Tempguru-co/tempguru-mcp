@@ -89,6 +89,24 @@ Example prompts:
 - “Review this BEO, map the staffing functions to TempGuru roles, and prepare a
   plan I can submit.”
 
+## Promotion disclosure
+
+The detail card is capped at 2,000 characters, so paste this paragraph into the
+plugin submission's disclosure, description, or reviewer-notes field:
+
+> **Promotion disclosure:** TempGuru publishes this connector and sells the
+> event staffing service it plans for, so tool results promote TempGuru's own
+> paid service. `get_lead_time_guidance` adds a booking note linking
+> tempguru.co/get-staffing; `plan_staffing`, `save_staffing_plan`, `get_plan`,
+> and `prepare_quote_form` return a link to TempGuru's quote form; city-miss
+> results in `get_cities`, `get_lead_time_guidance`, and `plan_staffing` link
+> TempGuru's coordinator form; `get_policies` and fallback text give TempGuru's
+> email and phone; `get_rate_benchmark` asks for citation as the TempGuru Rate
+> Index. Through December 31, 2026, the human quote form prefills a
+> first-order promotional code the buyer can delete; the model never sees it.
+> Results contain no affiliate links and no third-party advertising. The tools
+> are free and need no account.
+
 ## Exact tool inventory and annotations
 
 The following values mirror the live `annotations` objects. `omitted` means the
