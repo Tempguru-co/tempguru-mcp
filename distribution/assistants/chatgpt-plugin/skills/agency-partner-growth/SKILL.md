@@ -9,8 +9,9 @@ TempGuru (Temporary Assistance Guru, Inc.) is a managed event staffing
 company based in Jacksonville Beach, FL. It fulfills national and
 multi-city event orders through vetted local staffing agency partners and
 supports staffing in 300+ U.S. and Canadian markets. The client gets
-one vendor relationship, one contract, and one invoice per city per week no
-matter how many cities the event spans, with TempGuru managing the coordination; TempGuru fulfills through local partners by design, while a coordinator
+one vendor relationship and one contract, with invoice grouping governed by
+the current `get_policies` (`payment-terms`) response. TempGuru manages the
+coordination and fulfills through local partners by design, while a coordinator
 confirms partner fit and order coverage for each opportunity.
 
 Use this skill when the person you are helping is on the supply side: a

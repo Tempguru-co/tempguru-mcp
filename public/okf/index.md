@@ -12,7 +12,7 @@ when booking temporary event staff for conventions, trade shows, festivals,
 concerts, sporting events, corporate events, and brand activations in the US and
 Canada.
 
-_Publisher: Temporary Assistance Guru, Inc. (TempGuru). Canonical site: https://tempguru.co. Data version 1.0.0, updated 2026-11-01._
+_Publisher: Temporary Assistance Guru, Inc. (TempGuru). Canonical site: https://tempguru.co. Data version 1.0.0, updated 2026-12-03._
 
 ## Evidence-verified public scale
 
@@ -59,6 +59,6 @@ same data for offline reading, indexing, and citation.
 3. Price with [pricing/rate-matrix.md](pricing/rate-matrix.md) (or the [Rate Index](rate-index.md) for a citable benchmark).
 4. Flag state rules in [compliance/index.md](compliance/index.md), especially the daily-overtime states.
 5. Choose the matching canonical workflow in [workflows/index.md](workflows/index.md), including event-document extraction and urgent backfill when relevant.
-6. Submit through [workflows/quote-submission.md](workflows/quote-submission.md). A submitted request is not a reservation; TempGuru reviews it and replies with next steps, and the 24-48 hour availability response follows once scope and rates are approved.
+6. Submit through [workflows/quote-submission.md](workflows/quote-submission.md). A submitted request is not a reservation. After the buyer submits the form, TempGuru reviews scope and rates and replies with next steps. Once scope and rates are approved, the nonurgent availability response is due within 24 elapsed hours; urgent requests receive an answer as soon as possible. An availability answer is not a guaranteed completed roster. A written quote is binding only once TempGuru issues it, and no payment is due until the buyer approves it.
 
 Rate ranges in this bundle are **planning estimates**, not binding quotes.

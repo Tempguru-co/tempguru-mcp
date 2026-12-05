@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "version": "1.3.1",
-    "updated": "2026-11-01",
+    "version": "1.3.2",
+    "updated": "2026-12-03",
     "scope": "Published TempGuru event-staffing booking and procurement policies. Unpublished values are explicitly deferred to a coordinator.",
     "disclaimer": "Operational policy summary, not a contract. A coordinator confirms event-specific terms on the binding quote and order documentation."
   },
@@ -10,25 +10,29 @@
       "topic": "minimum-booking-hours",
       "title": "Minimum booking hours",
       "confirmed_claims": [
-        "TempGuru bills a minimum of 4 hours per worker per shift, with no exceptions."
+        "The standard minimum billable time is 4 hours per worker per shift. There is no minimum number of workers."
       ],
       "confirm_with_coordinator": false,
       "todo_for_megan": [],
       "sources": [
-        "TempGuru operator confirmation, 2026-11-01"
+        "TempGuru owner confirmation, 2026-12-03"
       ]
     },
     {
       "topic": "cancellation-rescheduling",
       "title": "Cancellation and rescheduling",
       "confirmed_claims": [
-        "Cancelling without a fee requires at least 48 hours' notice before the scheduled shift. With less notice, the 4-hour minimum is billed for each booked worker and shift.",
-        "Rescheduling also requires at least 48 hours' notice; with less notice, the 4-hour minimum applies."
+        "A full cancellation within 48 hours of the affected shift carries a $150 cancellation fee per order. Each shift has its own cancellation notice window.",
+        "Canceling an entire Saturday shift within 48 hours of that shift while keeping Sunday's shift is a full-shift cancellation and incurs a $150 cancellation fee.",
+        "Rescheduling or reducing headcount within 48 hours of the affected shift carries a $150 change fee.",
+        "The accepted quote and order documentation govern event-specific terms; historical agreements retain their own terms."
       ],
-      "confirm_with_coordinator": false,
-      "todo_for_megan": [],
+      "confirm_with_coordinator": true,
+      "todo_for_megan": [
+        "Confirm how repeated cancellation or change events within the same order are charged; do not infer a stacking or per-worker rule."
+      ],
       "sources": [
-        "TempGuru operator confirmation, 2026-11-01"
+        "TempGuru owner confirmation, 2026-12-03"
       ]
     },
     {
@@ -65,20 +69,19 @@
       "topic": "payment-terms",
       "title": "Payment and invoicing",
       "confirmed_claims": [
-        "Clients work through one TempGuru vendor relationship and one contract with TempGuru; invoices are consolidated as one invoice per city per week.",
+        "Clients work through one TempGuru vendor relationship and one contract with TempGuru; invoices are consolidated per actual event location or worksite per week.",
         "No payment is required until the buyer approves the quote.",
-        "A deposit is required after the buyer approves the quote. It is a percentage of the quote total, set on each quote; there is no standard percentage.",
-        "Invoices are due net 30.",
-        "Orders scheduled less than 72 hours before the event carry a $150 rush fee per order.",
-        "There is no subscription; billing is per event.",
-        "Published hourly bill rates include worker pay, employer payroll taxes, workers' compensation, general liability, TempGuru coordination, and the partner agency's markup. Overtime, holiday premiums, rush-order charges, parking, travel, uniforms, client-required background checks, minimum-shift charges, gratuities, and cancellation fees can be separate when applicable; the quote identifies the applicable hourly rates and approved event-specific charges before confirmation."
+        "A 50% deposit is generally required; established clients may be exempt. For large events it is usually due one week after the invoice is sent; for smaller events it is usually due one week before the event starts. Event size is determined by judgment, with no fixed dollar threshold.",
+        "Invoices are due 30 days after the event.",
+        "Orders placed within 24 hours of the event carry a $150 rush fee per order.",
+        "Event staffing is billed per event and does not require a subscription. TempGuru Pro is a separate subscription offer.",
+        "Published hourly bill rates include worker pay, employer payroll taxes, workers' compensation, general liability, TempGuru coordination, and the partner agency's markup. Overtime, holiday premiums, rush-order charges, parking, travel time, uniforms, client-required background checks, minimum-shift charges, gratuities, cancellation fees and change fees can be separate when applicable; the quote identifies the applicable hourly rates and approved event-specific charges before confirmation."
       ],
       "confirm_with_coordinator": true,
       "todo_for_megan": [],
       "sources": [
-        "TempGuru operator confirmation, 2026-11-01",
-        "content/skills/event-staffing-ordering.md",
-        "distribution/assistants/system-prompt.md"
+        "TempGuru owner confirmation, 2026-12-03: current invoice grouping, deposit defaults and timing, final invoice due date, rush fee, travel time and parking",
+        "Retained TempGuru operator confirmation, 2026-11-01: vendor/contract model, quote approval/payment flow, hourly inclusions and other quote-specific charges; these details were not re-confirmed on 2026-12-03"
       ]
     },
     {
@@ -102,27 +105,27 @@
       "topic": "order-confirmation",
       "title": "Order confirmation SLA",
       "confirmed_claims": [
-        "Once scope and rates are approved, TempGuru returns an availability response within 24-48 hours. That response is not a guaranteed completed roster; same-week and emergency requests are best effort and depend on local capacity."
+        "Once scope and rates are approved, clients should expect an availability answer within 24 elapsed hours for a nonurgent request. Urgent requests receive an answer as soon as possible. An availability answer is not a guaranteed completed roster; same-week and emergency requests are best effort and depend on local capacity.",
+        "Preferred booking notice is one to two weeks. A request with 24-48 hours' notice before the event is very urgent; this describes booking notice, not a response deadline.",
+        "TempGuru does its best to arrange backups for each order. Day-of replacements are best effort and follow applicable wage-and-hour, reporting-time, standby and minimum-shift rules."
       ],
       "confirm_with_coordinator": false,
       "todo_for_megan": [],
       "sources": [
-        "content/skills/event-staffing-ordering.md",
-        "distribution/assistants/system-prompt.md"
+        "TempGuru owner confirmation, 2026-12-03"
       ]
     },
     {
       "topic": "quote-response",
       "title": "Quote response SLA",
       "confirmed_claims": [
-        "After the buyer submits the form, TempGuru reviews the scope and rates and replies with next steps. The 24-48 hour window is an availability response after scope and rates are approved, not a completed roster. A written quote is binding only once TempGuru issues it, and no payment is due until the buyer approves it."
+        "After the buyer submits the form, TempGuru reviews scope and rates and replies with next steps. Once scope and rates are approved, the nonurgent availability response is due within 24 elapsed hours; urgent requests receive an answer as soon as possible. An availability answer is not a guaranteed completed roster. A written quote is binding only once TempGuru issues it, and no payment is due until the buyer approves it."
       ],
       "confirm_with_coordinator": false,
       "todo_for_megan": [],
       "sources": [
-        "README.md",
-        "content/skills/event-staffing-ordering.md",
-        "distribution/assistants/system-prompt.md"
+        "TempGuru owner confirmation, 2026-12-03: nonurgent elapsed availability response and urgent response timing",
+        "Retained quote process from README.md, content/skills/event-staffing-ordering.md and distribution/assistants/system-prompt.md: binding-quote and payment-approval flow; these details were not re-confirmed on 2026-12-03"
       ]
     }
   ]

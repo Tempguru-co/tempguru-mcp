@@ -141,7 +141,8 @@ def get_tools(
             skill_version: str = "",
         ) -> dict:
             """Submit a confirmed event staffing plan to TempGuru for a
-            human-reviewed quote (response within one business day). OPT-IN
+            human-reviewed quote. Read event_staffing_policies topic quote-response for
+            current timing and approval requirements. OPT-IN
             WRITE: confirm the full plan with the user first and call at
             most once. Creates no reservation, requires no payment.
             event_type: trade-show | conference | festival | concert |

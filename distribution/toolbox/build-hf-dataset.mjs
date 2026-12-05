@@ -12,6 +12,7 @@
 // Source-of-truth rule: never hand-edit the output; regenerate from
 // content/mcp-data/.
 
+import { quoteResponseCopy } from "../../src/lib/mcp/policy-copy.mjs";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -169,7 +170,7 @@ server (\`https://mcp.tempguru.co/mcp\`).
 Grounding AI assistants and agents that answer event staffing questions
 (cost estimation, coverage checks, compliance flags), RAG demos, and
 fine-tuning corpora. Rates are planning estimates, not binding quotes, binding quotes come from a human coordinator via
-https://tempguru.co/get-staffing within one business day. Compliance rows
+https://tempguru.co/get-staffing. ${quoteResponseCopy} Compliance rows
 are operational guidance, not legal advice.
 
 For live queries prefer the API or MCP server (no auth, free); this dataset

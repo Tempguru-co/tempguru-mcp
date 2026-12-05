@@ -32,6 +32,7 @@ import {
   SECURITY_ROLE_NOTE,
   PROVINCE_META,
 } from "./data";
+import { quoteResponseCopy } from "./policy-copy.mjs";
 
 export type PlanRoleInput = {
   role: string;
@@ -479,7 +480,7 @@ export function buildStaffingPlan(input: PlanStaffingInput) {
       "Present this plan to the user: roles, headcount, the estimated total range (label it a planning estimate), the lead-time read, and any staffing notes.",
       "State that catalog membership and tier-based lead-time guidance do not confirm order coverage; the coordinator confirms the specific order after buyer submission.",
       ...PLAN_HANDOFF_LADDER,
-      "After the buyer submits the TempGuru form themselves, TempGuru reviews the scope and rates and replies with next steps. Once scope and rates are approved, the 24-48 hour window is an availability response, not a completed roster; a written quote is binding only once TempGuru issues it. No payment until the buyer approves the quote.",
+      quoteResponseCopy,
     ],
   };
 }

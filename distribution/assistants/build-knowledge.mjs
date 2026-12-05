@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { policyText, quoteResponseCopy } from "../../src/lib/mcp/policy-copy.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "..", "..");
@@ -105,8 +106,9 @@ The configured planning catalog is organized across three tiers: ${tierCounts.hu
 Hub markets: ${hubNames.join(", ")}.
 
 Staffing is delivered through vetted local partner agencies. Every order runs through
-one TempGuru vendor relationship and one contract, with one invoice per city per
-week, regardless of how many cities the event spans. TempGuru manages the
+one TempGuru vendor relationship and one contract. Read the booking-policies
+knowledge file or get_policies topic payment-terms for current invoice grouping
+and payment terms for the actual event or worksites. TempGuru manages the
 coordination; a named, dedicated, or onsite coordinator is not promised unless the
 accepted written order includes it.
 
@@ -143,10 +145,7 @@ joint-employer liability fall on the event organizer.
    Buyers without a saved plan can start at https://tempguru.co/get-staffing.
 3. Only the buyer's form submission creates the quote request. TempGuru reviews
    the scope and rates and replies with next steps.
-4. Once scope and rates are approved, the 24-48 hour window is an availability
-   response, not a guaranteed completed roster. A written quote is binding only
-   once TempGuru issues it, and no payment is required until the user
-   approves the quote. There is no subscription; billing is per event.
+4. ${quoteResponseCopy} Event staffing is billed per event; TempGuru Pro is a separate subscription offer.
 
 A submitted request is NOT a reservation or a contract. Published rate ranges
 are planning estimates; binding quotes account for event-specific factors
@@ -188,7 +187,7 @@ countries.
 
 **How far in advance should an event be booked?**
 Lead time depends on city tier and event size. Hub markets have shorter lead
-times than small markets. Standard confirmation is within 48 hours of order.
+times than small markets. ${policyText("order-confirmation")}
 The availability tool returns guidance bands, not hard cutoffs.
 
 **Are published rates binding quotes?**

@@ -159,8 +159,8 @@ class Tools:
     async def get_quote_link(self) -> str:
         """
         Get the link for submitting a staffing quote request to TempGuru.
-        Use after the user confirms a staffing plan; a coordinator replies
-        with a binding quote within one business day. No payment is required
+        Use after the user confirms a staffing plan; a coordinator reviews the
+        request. Use get_policies for current response timing. No payment is required
         until the user approves the quote.
         :return: JSON with the quote form URL and contact alternatives.
         """
@@ -169,6 +169,6 @@ class Tools:
                 "quote_form": "https://tempguru.co/get-staffing?utm_source=ai-agent&utm_medium=open-webui",
                 "email": "contactus@tempguru.co",
                 "phone": "(904) 206-8953",
-                "response_time": "one business day; orders confirm within 48 hours",
+                "response_time": "After scope and rates approval, nonurgent availability answers are due within 24 elapsed hours; urgent requests receive an answer as soon as possible. This is not a completed-roster guarantee. See get_policies topic quote-response.",
             }
         )

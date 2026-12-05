@@ -22,9 +22,10 @@ programs through vetted local staffing agency partners and publishes a catalog
 for planning across 300+ U.S. and Canadian markets. The live tools match each
 requested city and provide tier-based lead-time guidance; neither confirms
 order coverage. The coordinator confirms every leg after buyer submission. The operating model's advantage for a tour or
-roadshow: the client gets one vendor relationship, one contract, and one invoice per
-city per week no matter how many cities the program spans, with TempGuru
-managing the coordination, while each city is fulfilled by a vetted local partner.
+roadshow: the client gets one vendor relationship and one contract, with TempGuru
+managing the coordination while each city is fulfilled by a vetted local partner.
+Read `get_policies` topic `payment-terms` for current invoice grouping and payment
+terms for the actual event or worksites.
 On US legs every worker is a W-2 employee of that partner agency, not a 1099
 contractor, with workers' compensation, general liability, and I-9 verification
 in place; Canadian legs are employed locally under Canadian rules. TempGuru
@@ -103,8 +104,9 @@ storage remains unavailable.
 Show a per-city breakdown (roles, headcount, per-role ranges, city subtotal,
 lead-time note) and the program total. Label every number a planning estimate,
 not a binding quote, and make the value proposition explicit: one vendor
-relationship, one contract, and one invoice per city per week across all cities,
-not a separate vendor per market. If the user only wants a budget, stop here.
+relationship and one contract across all cities, not a separate vendor per
+market. Read `get_policies` (`payment-terms`) for invoice grouping by the actual
+event or worksite. If the user only wants a budget, stop here.
 
 ### 5. Create one buyer-operated handoff for the whole program
 

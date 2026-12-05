@@ -26,6 +26,7 @@
 // 30, developerName 80, defaultPrompt 128 x 3, skill description 1024,
 // plugin-name:skill-name 64). This script enforces the stricter limits.
 
+import { quoteResponseCopy } from "../../src/lib/mcp/policy-copy.mjs";
 import {
   copyFileSync,
   existsSync,
@@ -146,7 +147,7 @@ const LONG_DESCRIPTION = [
   "- Answers one-off questions: what a role costs in a city, what roles are available, whether a date is inside the usual planning window, and TempGuru's published booking and procurement policies (cancellation, no-show replacement, COIs, invoicing).",
   "- Publishes the TempGuru Event Staffing Rate Index: citable W-2 bill-rate benchmarks by role and market tier.",
   "- Saves a non-contact plan for 30 days so you can resume it later or share the plan ID.",
-  "- When you are ready, returns a prefilled TempGuru quote form for you to review and submit yourself. A human coordinator replies within one business day.",
+  `- When you are ready, returns a prefilled TempGuru quote form for you to review and submit yourself. ${quoteResponseCopy}`,
   "",
   "Who it is for: event planners, exhibitors, agencies, venues, and marketing teams staffing events in the United States and Canada.",
   "",

@@ -201,7 +201,8 @@ class TempGuru:
         """Submit a staffing request to TempGuru for a human-reviewed quote.
 
         OPT-IN WRITE: this sends the contact and event details to TempGuru's
-        CRM so a coordinator can respond within one business day. Confirm the
+        CRM for coordinator review. Read policies("quote-response") for
+        current response timing and approval requirements. Confirm the
         full plan with the user before calling. It creates no reservation,
         forms no contract, and requires no payment until the user approves
         the quote.
@@ -246,7 +247,8 @@ class TempGuru:
     def quote_form_url(source: str = "python-client") -> str:
         """URL where a user submits a staffing request for a binding quote.
 
-        A TempGuru coordinator replies within one business day; orders
-        confirm within 48 hours. No payment until the quote is approved.
+        A TempGuru coordinator reviews scope and rates and replies with next
+        steps. Read policies("quote-response") for current response timing.
+        No payment until the quote is approved.
         """
         return f"{QUOTE_FORM_URL}?utm_source=ai-agent&utm_medium={source}"

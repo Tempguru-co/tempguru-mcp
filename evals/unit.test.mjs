@@ -446,31 +446,52 @@ check("get_policies never serves a promotional offer to agents",
       && !result.data.available_topics.includes("offers"))
     && !PROMOTIONAL_OFFER_COPY.test(JSON.stringify(allPoliciesResult)),
   JSON.stringify(offerTopicMisses));
-// Operator-confirmed terms (2026-11-01): every topic is answered, no open
-// TODO items remain, and the published values are the ones confirmed.
+// Current owner-confirmed policies (2026-12-03), with retained domain-specific
+// terms and an explicit unresolved rule for repeated cancellation/change events.
 const policyClaims = Object.fromEntries(
   allPoliciesResult.data.policies.map((policy) => [policy.topic, policy.confirmed_claims.join(" ")]),
 );
-check("every published policy topic carries confirmed terms and no open TODO items",
-  allPoliciesResult.data.policies.every((policy) =>
-    policy.confirmed_claims.length > 0 && policy.todo_for_megan.length === 0)
-    && allPoliciesResult.data.todo_for_megan.length === 0
-    && !/TODO-for-Megan/.test(JSON.stringify(allPoliciesResult)),
+check("published topics remain answerable and defer only the unconfirmed repeated-charge rule",
+  allPoliciesResult.data.policies.every((policy) => policy.confirmed_claims.length > 0)
+    && allPoliciesResult.data.policies.filter((policy) => policy.todo_for_megan.length > 0)
+      .every((policy) => policy.topic === "cancellation-rescheduling"),
   JSON.stringify(allPoliciesResult.data.todo_for_megan));
-check("published booking terms match the operator-confirmed values",
-  policyClaims["minimum-booking-hours"].includes("minimum of 4 hours per worker per shift, with no exceptions")
-    && policyClaims["cancellation-rescheduling"].includes("at least 48 hours' notice")
-    && policyClaims["cancellation-rescheduling"].includes("the 4-hour minimum is billed for each booked worker and shift")
-    && policyClaims["no-show-backfill"].startsWith(
-      "TempGuru aims to replace a no-show within 2 hours. This is a target, not a guarantee.",
-    )
+check("published booking and payment terms match the owner-confirmed values",
+  policyClaims["minimum-booking-hours"].includes("4 hours per worker per shift")
+    && policyClaims["minimum-booking-hours"].includes("no minimum number of workers")
+    && policyClaims["cancellation-rescheduling"].includes("within 48 hours of the affected shift carries a $150 cancellation fee per order")
+    && policyClaims["cancellation-rescheduling"].includes("Each shift has its own cancellation notice window")
+    && policyClaims["cancellation-rescheduling"].includes("Saturday shift within 48 hours of that shift")
+    && policyClaims["cancellation-rescheduling"].includes("within 48 hours of the affected shift carries a $150 change fee")
+    && policyClaims["cancellation-rescheduling"].includes("historical agreements retain their own terms")
+    && policyClaims["payment-terms"].includes("actual event location or worksite per week")
+    && policyClaims["payment-terms"].includes("A 50% deposit is generally required; established clients may be exempt")
+    && policyClaims["payment-terms"].includes("Invoices are due 30 days after the event")
+    && policyClaims["payment-terms"].includes("within 24 hours of the event carry a $150 rush fee per order")
+    && !/no standard percentage|less than 72 hours|per city per week/.test(policyClaims["payment-terms"]),
+  JSON.stringify(policyClaims));
+check("existing no-show, COI and screening limits remain intact",
+  policyClaims["no-show-backfill"].startsWith("TempGuru aims to replace a no-show within 2 hours. This is a target, not a guarantee.")
     && policyClaims["coi-additional-insured"].includes("at least one week's notice before load-in")
-    && policyClaims["payment-terms"].includes("A deposit is required after the buyer approves the quote.")
-    && policyClaims["payment-terms"].includes("set on each quote; there is no standard percentage")
-    && policyClaims["payment-terms"].includes("Invoices are due net 30.")
-    && policyClaims["payment-terms"].includes("less than 72 hours before the event carry a $150 rush fee per order")
     && policyClaims["background-checks"].includes("at least 2 weeks' lead time"),
   JSON.stringify(policyClaims));
+const { policyText, quoteResponseCopy } = await load("src/lib/mcp/policy-copy.mjs");
+check("shared response copy preserves approval trigger, elapsed timing, urgency and availability limits",
+  quoteResponseCopy === policyClaims["quote-response"]
+    && quoteResponseCopy.includes("Once scope and rates are approved")
+    && quoteResponseCopy.includes("within 24 elapsed hours")
+    && quoteResponseCopy.includes("urgent requests receive an answer as soon as possible")
+    && quoteResponseCopy.includes("not a guaranteed completed roster")
+    && policyText("order-confirmation").includes("24-48 hours' notice before the event is very urgent"),
+  quoteResponseCopy);
+let missingPolicyRejected = false;
+try { policyText("unknown-topic"); } catch { missingPolicyRejected = true; }
+check("missing shared policy copy fails instead of silently publishing an empty promise", missingPolicyRejected);
+const { quoteSubmittedPayload } = await load("src/lib/mcp/quote.ts");
+check("received and queued quote receipts include the same current response policy",
+  ["notion", "queued"].every((capture) =>
+    quoteSubmittedPayload("buyer@example.test", "Example", "TG-ABC234", capture).message.includes(quoteResponseCopy)),
+  JSON.stringify(quoteSubmittedPayload("buyer@example.test", "Example", "TG-ABC234")));
 const coiPolicyResult = queryPolicies({ topic: "COI" });
 check("get_policies output schema accepts a clean miss and rejects contradictory discriminators",
   outputSchemas.GET_POLICIES_SCHEMA.safeParse(unknownPolicyResult.data).success
@@ -1610,6 +1631,8 @@ check("public read REST data remains openly reusable but gains machine security 
 
 const { buildOpenApiSpec } = await load("src/lib/api/openapi.ts");
 const hardenedOpenApi = buildOpenApiSpec();
+check("REST submission guidance shares the current response policy",
+  hardenedOpenApi.paths["/api/v1/quote-requests"].post.description.includes(quoteResponseCopy));
 const quoteResponses = hardenedOpenApi.paths["/api/v1/quote-requests"].post.responses;
 const errorCodes = hardenedOpenApi.components.schemas.Error.properties.error
   .properties.code.enum;
@@ -1793,6 +1816,7 @@ await saveQuoteStatus(
   statusStore,
 );
 const receivedStatus = await queryQuoteStatus("TG-ABC234", statusStore);
+check("quote status follow-up shares the current response policy", receivedStatus.follow_up.includes(quoteResponseCopy));
 check("quote status lifecycle updates queued to received and preserves created_at",
   receivedStatus.quote_found === true
     && receivedStatus.status === "received"
