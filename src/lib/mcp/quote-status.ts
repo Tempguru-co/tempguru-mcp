@@ -3,6 +3,7 @@
 // and leave an intentionally extensible status field for later CRM sync.
 
 import { z } from "zod";
+import { quoteResponseCopy } from "./policy-copy.mjs";
 import {
   redisJsonStore,
   type ExpiringJsonStore,
@@ -110,7 +111,7 @@ export type QuoteStatusResult =
     };
 
 const FOLLOW_UP_GUIDANCE =
-  "A coordinator replies within one business day; to follow up cite this reference to contactus@tempguru.co.";
+  `${quoteResponseCopy} To follow up, cite this reference to contactus@tempguru.co.`;
 
 /** Shared MCP/REST read behavior for a quote reference. */
 export async function queryQuoteStatus(

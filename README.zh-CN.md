@@ -190,7 +190,7 @@ MCP 的 `prepare_quote_form` 不接收或传输个人信息，只记录匿名的
 
 ### AI 智能体能直接通过此 MCP 预定活动人员吗?
 
-不能由智能体直接预订或代替买家传输联系人信息。MCP 的 `prepare_quote_form` 使用已保存的 `plan_id` 返回预填表单链接；买家必须亲自打开链接、审核方案、填写联系人信息并提交。只有该提交才会创建业务线索和 TG 编号，协调员随后在一个工作日内回复报价。它不会预留人员、不保证价格或可用性，也不构成合同；在买家批准报价之前无需付款。十个工具为只读；`plan_staffing` 与按条件调用的 `save_staffing_plan` 仅具有上述不含联系信息的方案快照副作用。请保留规划器返回的 `plan_id`，绝不重复保存。
+不能由智能体直接预订或代替买家传输联系人信息。MCP 的 `prepare_quote_form` 使用已保存的 `plan_id` 返回预填表单链接；买家必须亲自打开链接、审核方案、填写联系人信息并提交。只有该提交才会创建业务线索和 TG 编号，协调员随后审核范围和费率并回复下一步安排。范围和费率确认后，非紧急请求会在 24 个连续小时内得到人员可用性答复；紧急请求会尽快回复。这不保证已完成排班。它不会预留人员、不保证价格或可用性，也不构成合同；在买家批准报价之前无需付款。十个工具为只读；`plan_staffing` 与按条件调用的 `save_staffing_plan` 仅具有上述不含联系信息的方案快照副作用。请保留规划器返回的 `plan_id`，绝不重复保存。
 
 ### TempGuru 是零工平台或 1099 市场吗?
 
@@ -280,4 +280,4 @@ MIT。详见 [LICENSE](./LICENSE)。
 
 ## 无法连接 MCP 时
 
-ChatGPT 用户可直接使用 TempGuru 活动用工规划 GPT：https://chatgpt.com/g/g-6a285fef5fd4819199e9b9c25da543c8-tempguru-event-staffing-planner ，或访问报价表单 https://tempguru.co/get-staffing 。开发者文档：https://tempguru.co/ai-agents 。人工协调员将在一个工作日内回复报价。
+ChatGPT 用户可直接使用 TempGuru 活动用工规划 GPT：https://chatgpt.com/g/g-6a285fef5fd4819199e9b9c25da543c8-tempguru-event-staffing-planner ，或访问报价表单 https://tempguru.co/get-staffing 。开发者文档：https://tempguru.co/ai-agents 。人工协调员会审核范围和费率并回复下一步安排。范围和费率确认后，非紧急请求会在 24 个连续小时内得到人员可用性答复；紧急请求会尽快回复。这不保证已完成排班。

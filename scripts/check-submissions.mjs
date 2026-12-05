@@ -1405,6 +1405,47 @@ for (const p of ["src/app/mcp/route.ts", "src/mcp-stdio.ts"]) {
   }
 }
 
+// Policy projections must preserve every approved claim and unresolved rule.
+// This catches a policies.json edit that leaves assistant knowledge or datasets stale.
+{
+  const hfPolicies = read("distribution/toolbox/huggingface/data/policies.jsonl")
+    .trim().split("\n").map((line) => JSON.parse(line));
+  for (const policy of POLICIES_DATA.policies) {
+    const hf = hfPolicies.find((row) => row.topic === policy.topic);
+    if (!hf || JSON.stringify(hf.confirmed_claims) !== JSON.stringify(policy.confirmed_claims)
+        || JSON.stringify(hf.todo_for_megan) !== JSON.stringify(policy.todo_for_megan)
+        || hf.confirm_with_coordinator !== policy.confirm_with_coordinator
+        || hf.policy_version !== POLICIES_DATA._meta.version
+        || hf.updated !== POLICIES_DATA._meta.updated) {
+      errors.push(`HF policy ${policy.topic} drifted; regenerate build-hf-dataset.mjs`);
+    }
+    for (const target of ["public/okf/policies.md", "distribution/assistants/knowledge/tempguru-booking-policies.md"]) {
+      const body = read(target);
+      for (const text of [...policy.confirmed_claims, ...policy.todo_for_megan]) {
+        if (!body.includes(text)) errors.push(`${target}: missing current ${policy.topic} policy text`);
+      }
+    }
+  }
+  const responseCopy = POLICIES_DATA.policies.find((policy) => policy.topic === "quote-response").confirmed_claims.join(" ");
+  for (const target of ["public/okf/company.md", "public/okf/workflows/quote-submission.md", "distribution/assistants/knowledge/tempguru-company-overview.md"]) {
+    if (!read(target).includes(responseCopy)) errors.push(`${target}: current quote-response copy missing`);
+  }
+  if (!OPENAPI.paths["/api/v1/quote-requests"].post.description.includes(responseCopy)) {
+    errors.push("OpenAPI quote submission description drifted from quote-response policy");
+  }
+  const staleOperationalCopy = /one business day|invoice\s+per\s+city|no standard percentage|orders?\s+(?:are\s+)?confirm(?:ed)?\s+within\s+48\s+hours/i;
+  const activeTargets = [
+    ...SKILLS.map((skill) => `content/skills/${skill}.md`),
+    "distribution/assistants/system-prompt.md",
+    "distribution/assistants/hermes/SKILL.md",
+    "distribution/assistants/knowledge/tempguru-company-overview.md",
+    "src/lib/mcp/quote.ts", "src/lib/mcp/quote-status.ts",
+  ];
+  for (const target of activeTargets) {
+    if (staleOperationalCopy.test(read(target))) errors.push(`${target}: retired operational policy copy`);
+  }
+}
+
 // ── generated knowledge-file / HF-dataset role-coverage drift ──────────────
 // distribution/assistants/knowledge/*.md (uploaded to the GPT/Poe/Coze) and the
 // HF dataset are generated from content/mcp-data but had no self-check, so they

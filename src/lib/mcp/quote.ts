@@ -8,6 +8,7 @@
 // sync.
 
 import { z } from "zod";
+import { quoteResponseCopy } from "./policy-copy.mjs";
 import { PLAN_ID_PATTERN } from "./plan-store";
 import {
   QUOTE_UTM_CAMPAIGNS,
@@ -155,8 +156,8 @@ export function quoteSubmittedPayload(
 ) {
   const receiptNote =
     captured === "queued"
-      ? "Your request is captured and queued; a coordinator will follow up within one business day."
-      : "A coordinator will review the details and respond with a quote within one business day.";
+      ? `Your request is captured and queued. ${quoteResponseCopy}`
+      : quoteResponseCopy;
   return {
     submitted: true as const,
     plan_linked: planLinked,
@@ -164,7 +165,7 @@ export function quoteSubmittedPayload(
     reference,
     message:
       `Your staffing request has been submitted to TempGuru (reference ${reference}). ${receiptNote} ` +
-      "Orders are confirmed within 48 hours of approval. Contact contactus@tempguru.co or (904) 206-8953 for urgent requests.",
+      "Contact contactus@tempguru.co or (904) 206-8953 for urgent requests.",
     next_steps: [
       "Save your reference: " + reference,
       "Watch for a quote email at " + contactEmail,

@@ -25,8 +25,9 @@ The configured planning catalog is organized across three tiers: 25 hub markets,
 Hub markets: Atlanta, Austin, Boston, Calgary, Charlotte, Chicago, Dallas, Denver, Detroit, Houston, Las Vegas, Los Angeles, Miami, Minneapolis, Nashville, New York City, Orlando, Philadelphia, Phoenix, San Diego, San Francisco, Seattle, Toronto, Vancouver, Washington D.C..
 
 Staffing is delivered through vetted local partner agencies. Every order runs through
-one TempGuru vendor relationship and one contract, with one invoice per city per
-week, regardless of how many cities the event spans. TempGuru manages the
+one TempGuru vendor relationship and one contract. Read the booking-policies
+knowledge file or get_policies topic payment-terms for current invoice grouping
+and payment terms for the actual event or worksites. TempGuru manages the
 coordination; a named, dedicated, or onsite coordinator is not promised unless the
 accepted written order includes it.
 
@@ -63,10 +64,7 @@ joint-employer liability fall on the event organizer.
    Buyers without a saved plan can start at https://tempguru.co/get-staffing.
 3. Only the buyer's form submission creates the quote request. TempGuru reviews
    the scope and rates and replies with next steps.
-4. Once scope and rates are approved, the 24-48 hour window is an availability
-   response, not a guaranteed completed roster. A written quote is binding only
-   once TempGuru issues it, and no payment is required until the user
-   approves the quote. There is no subscription; billing is per event.
+4. After the buyer submits the form, TempGuru reviews scope and rates and replies with next steps. Once scope and rates are approved, the nonurgent availability response is due within 24 elapsed hours; urgent requests receive an answer as soon as possible. An availability answer is not a guaranteed completed roster. A written quote is binding only once TempGuru issues it, and no payment is due until the buyer approves it. Event staffing is billed per event; TempGuru Pro is a separate subscription offer.
 
 A submitted request is NOT a reservation or a contract. Published rate ranges
 are planning estimates; binding quotes account for event-specific factors
@@ -108,7 +106,7 @@ countries.
 
 **How far in advance should an event be booked?**
 Lead time depends on city tier and event size. Hub markets have shorter lead
-times than small markets. Standard confirmation is within 48 hours of order.
+times than small markets. Once scope and rates are approved, clients should expect an availability answer within 24 elapsed hours for a nonurgent request. Urgent requests receive an answer as soon as possible. An availability answer is not a guaranteed completed roster; same-week and emergency requests are best effort and depend on local capacity. Preferred booking notice is one to two weeks. A request with 24-48 hours' notice before the event is very urgent; this describes booking notice, not a response deadline. TempGuru does its best to arrange backups for each order. Day-of replacements are best effort and follow applicable wage-and-hour, reporting-time, standby and minimum-shift rules.
 The availability tool returns guidance bands, not hard cutoffs.
 
 **Are published rates binding quotes?**

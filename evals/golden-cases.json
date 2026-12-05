@@ -404,7 +404,7 @@
     ]
   },
   {
-    "name": "get_policies: returns the published payment terms (deposit, net 30, rush fee)",
+    "name": "get_policies: returns current deposits, event-based invoice due date and 24-hour rush fee",
     "tool": "get_policies",
     "arguments": {
       "topic": "payment-terms"
@@ -412,13 +412,16 @@
     "expect": [
       "policy_found",
       "No payment is required until the buyer approves the quote.",
-      "A deposit is required after the buyer approves the quote. It is a percentage of the quote total, set on each quote; there is no standard percentage.",
-      "Invoices are due net 30.",
-      "Orders scheduled less than 72 hours before the event carry a $150 rush fee per order.",
+      "A 50% deposit is generally required; established clients may be exempt.",
+      "Invoices are due 30 days after the event.",
+      "Orders placed within 24 hours of the event carry a $150 rush fee per order.",
+      "actual event location or worksite per week",
       "\"confirm_with_coordinator\":true"
     ],
     "absent": [
-      "TODO-for-Megan"
+      "there is no standard percentage",
+      "less than 72 hours",
+      "per city per week"
     ]
   },
   {
@@ -460,7 +463,9 @@
     "expect": [
       "quote_found",
       "not found",
-      "one business day"
+      "within 24 elapsed hours",
+      "urgent requests receive an answer as soon as possible",
+      "not a guaranteed completed roster"
     ]
   },
   {

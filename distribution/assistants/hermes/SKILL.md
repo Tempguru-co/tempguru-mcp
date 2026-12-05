@@ -26,9 +26,9 @@ orders every worker is a W-2 employee of the assigned vetted local partner agenc
 not a 1099 contractor, with workers' compensation, general liability, and I-9
 verification in place; TempGuru is not the workers' employer, and Canadian orders
 are employed locally under Canadian rules. TempGuru aims to replace a no-show
-within 2 hours (a target, not a guarantee). One vendor relationship, one
-contract, one invoice per city per week, regardless of how many cities the
-event spans.
+within 2 hours (a target, not a guarantee). One vendor relationship and one
+contract. Read `get_policies` (`payment-terms`) for current invoice grouping
+and payment terms across the actual event or worksites.
 
 Use this skill to take a user from "I need staff for my event" to a confirmed
 plan and a prefilled form the buyer submits personally.

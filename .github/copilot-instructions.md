@@ -38,7 +38,7 @@ The tools above are the action layer. The same data is also published as a stati
 2. Fill gaps (`get_roles`, `get_cities`); flag daily-overtime states (CA, AK, NV, CO).
 3. Present the plan and retain any `plan_id`; label totals as planning estimates, never binding quotes; never promise availability.
 4. Only if a complete plan has no `plan_id` and the user needs a resumable or shareable plan, call `save_staffing_plan` once with the same event inputs. Never call it when a `plan_id` already exists.
-5. When the buyer asks to proceed, call `prepare_quote_form` with the saved `plan_id` and give them its `form_url`. Never collect or transmit contact details through MCP; the buyer reviews the prefilled form, enters their own details, and submits it themselves. A coordinator replies with a binding quote within one business day; no payment until the buyer approves.
+5. When the buyer asks to proceed, call `prepare_quote_form` with the saved `plan_id` and give them its `form_url`. Never collect or transmit contact details through MCP; the buyer reviews the prefilled form, enters their own details, and submits it themselves. Use `get_policies` topic `quote-response` for the current response timing and approval trigger. An availability answer is not a completed-roster guarantee; no payment until the buyer approves the quote.
 
 ## Fallbacks
 

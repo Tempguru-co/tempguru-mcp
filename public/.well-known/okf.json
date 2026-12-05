@@ -46,13 +46,13 @@
   ],
   "license": "MIT",
   "data_version": "1.0.0",
-  "updated": "2026-11-01",
+  "updated": "2026-12-03",
   "bundle": {
     "root": "https://mcp.tempguru.co/okf/",
     "index": "https://mcp.tempguru.co/okf/index.md",
     "tarball": "https://mcp.tempguru.co/okf.tar.gz",
     "file_count": 106,
-    "sha256": "c15fa868e368ee8af801eb1aac51937c6dce08328ebc50c9a796166a28c00a0f",
-    "bytes": 343600
+    "sha256": "194da8f699f761fa480d997105cca9c07c47d3fd313840f6c38f5ec567262b9b",
+    "bytes": 348208
   }
 }

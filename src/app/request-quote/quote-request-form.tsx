@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { quoteResponseCopy } from "@/lib/mcp/policy-copy.mjs";
 import type { QuoteAttribution } from "@/lib/mcp/quote-attribution";
 import styles from "./request-quote.module.css";
 
@@ -234,7 +235,7 @@ export default function QuoteRequestForm({
         <p className={styles.eyebrow}>Request received</p>
         <h2 id="quote-success-title">Your staffing request is with TempGuru.</h2>
         <p className={styles.successCopy}>
-          A coordinator will review the plan and follow up within one business day.
+          {quoteResponseCopy}{" "}
           No payment or commitment has been made.
         </p>
         <div className={styles.referenceBox}>

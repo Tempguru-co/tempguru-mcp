@@ -51,11 +51,11 @@ server (`https://mcp.tempguru.co/mcp`).
 Grounding AI assistants and agents that answer event staffing questions
 (cost estimation, coverage checks, compliance flags), RAG demos, and
 fine-tuning corpora. Rates are planning estimates, not binding quotes, binding quotes come from a human coordinator via
-https://tempguru.co/get-staffing within one business day. Compliance rows
+https://tempguru.co/get-staffing. After the buyer submits the form, TempGuru reviews scope and rates and replies with next steps. Once scope and rates are approved, the nonurgent availability response is due within 24 elapsed hours; urgent requests receive an answer as soon as possible. An availability answer is not a guaranteed completed roster. A written quote is binding only once TempGuru issues it, and no payment is due until the buyer approves it. Compliance rows
 are operational guidance, not legal advice.
 
 For live queries prefer the API or MCP server (no auth, free); this dataset
-is a point-in-time snapshot (source data updated 2026-11-01).
+is a point-in-time snapshot (source data updated 2026-12-03).
 
 ## Provenance & contact
 

@@ -8,6 +8,7 @@
 // is always in sync with the running deployment.
 
 import pkg from "../../../package.json";
+import { quoteResponseCopy } from "../mcp/policy-copy.mjs";
 import { RequestQuoteSchema } from "../mcp/quote";
 import { POLICIES } from "../mcp/data";
 import {
@@ -424,7 +425,7 @@ export function buildOpenApiSpec() {
           tags: ["Quote Submission"],
           summary: "Submit a staffing quote request (the API's only write operation)",
           description:
-            "Use this when, and only when, the user has explicitly confirmed they want to submit a staffing request to TempGuru. This is the single write operation in this API; everything else is a read-only lookup. It creates a structured lead for human review, and a human coordinator replies with a quote within one business day (orders confirm within 48 hours of approval). **Opt-in by design:** collect the contact details and the event plan, show the user exactly what will be submitted, and call this once after explicit confirmation, never speculatively. **Not a reservation:** it does not hold staff, guarantee pricing or availability, or create a contract, and **no payment** is required until the user approves the quote. Contact and event details go to TempGuru's CRM or its durable fallback queue and configured notification processor so a coordinator can reply; they are never written to telemetry or analytics. Build the plan first with the read operations (cities, roles, pricing, availability, compliance). Lightly rate limited per source IP, on HTTP 429, respect `Retry-After` and fall back to the form at https://tempguru.co/get-staffing.",
+            `Use this when, and only when, the user has explicitly confirmed they want to submit a staffing request to TempGuru. This is the single write operation in this API; everything else is a read-only lookup. It creates a structured lead for human review, and a coordinator follows up. ${quoteResponseCopy} **Opt-in by design:** collect the contact details and the event plan, show the user exactly what will be submitted, and call this once after explicit confirmation, never speculatively. **Not a reservation:** it does not hold staff, guarantee pricing or availability, or create a contract, and **no payment** is required until the user approves the quote. Contact and event details go to TempGuru's CRM or its durable fallback queue and configured notification processor so a coordinator can reply; they are never written to telemetry or analytics. Build the plan first with the read operations (cities, roles, pricing, availability, compliance). Lightly rate limited per source IP, on HTTP 429, respect \`Retry-After\` and fall back to the form at https://tempguru.co/get-staffing.`,
           "x-openai-isConsequential": true,
           requestBody: {
             required: true,

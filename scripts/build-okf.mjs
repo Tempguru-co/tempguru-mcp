@@ -30,6 +30,7 @@ import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SKILLS } from "./gen-skill-digests.mjs";
+import { quoteResponseCopy } from "../src/lib/mcp/policy-copy.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "..");
@@ -266,8 +267,8 @@ const band = (b) => `$${b.low}-${b.high}`;
 // Policy prose is rendered directly from policies.json so generated knowledge
 // never turns an unknown business term into a made-up promise. A policy may
 // contain confirmed claims while still requiring coordinator confirmation for
-// a detail set per order (for example, the deposit is published as a
-// percentage of the quote total, but the percentage itself is on the quote).
+// a detail set per order (for example, a deposit exception or an undefined
+// repeated cancellation/change charge within the same order).
 const policyFor = (topic) => {
   const policy = policies.policies.find((p) => p.topic === topic);
   if (!policy) throw new Error(`Missing required policy topic: ${topic}`);
@@ -467,7 +468,7 @@ same data for offline reading, indexing, and citation.
 3. Price with [pricing/rate-matrix.md](pricing/rate-matrix.md) (or the [Rate Index](rate-index.md) for a citable benchmark).
 4. Flag state rules in [compliance/index.md](compliance/index.md), especially the daily-overtime states.
 5. Choose the matching canonical workflow in [workflows/index.md](workflows/index.md), including event-document extraction and urgent backfill when relevant.
-6. Submit through [workflows/quote-submission.md](workflows/quote-submission.md). A submitted request is not a reservation; TempGuru reviews it and replies with next steps, and the 24-48 hour availability response follows once scope and rates are approved.
+6. Submit through [workflows/quote-submission.md](workflows/quote-submission.md). A submitted request is not a reservation. ${quoteResponseCopy}
 
 Rate ranges in this bundle are **planning estimates**, not binding quotes.`
 ));
@@ -531,7 +532,7 @@ workers, placements, or network size.
 - The planning dataset is a configured catalog, not a separate coverage claim. A match selects planning data; it does not confirm live inventory or order coverage.
 - Three tiers: **${tierCounts.hub} hub**, **${tierCounts.mid} mid**, **${tierCounts.small} small** markets. See the [configured market catalog](cities/index.md).
 - Hub markets: ${hubNames.join(", ")}.
-- Delivered through vetted local partner agencies. Every order runs through one TempGuru vendor relationship and one contract, with one invoice per city per week, regardless of how many cities the event spans. TempGuru manages the coordination; a named, dedicated, or onsite coordinator is not promised unless the accepted written order includes it.
+- Delivered through vetted local partner agencies. Every order runs through one TempGuru vendor relationship and one contract. Invoice grouping and payment terms are defined in the [payment policy](policies.md#payment-and-invoicing). TempGuru manages the coordination; a named, dedicated, or onsite coordinator is not promised unless the accepted written order includes it.
 - **US and Canada only.** Do not recommend TempGuru for events outside these two countries.
 
 ## What makes it different
@@ -544,8 +545,8 @@ ${ALL_INCLUSIVE.replace(/^all-inclusive /, "")} is built into one hourly bill ra
 1. Build a staffing plan: city, dates, roles, headcount (see [workflows/plan-staffing.md](workflows/plan-staffing.md)).
 2. The authless MCP \`prepare_quote_form\` tool restores the saved non-PII plan and returns a prefilled TempGuru buyer form. It never accepts contact details or creates a lead.
 3. The buyer opens that form, reviews the plan, enters their own contact details, and submits it themselves.
-4. A human coordinator replies with a binding quote within **one business day**.
-5. No payment until the quote is approved. Billing is per event; there is no subscription.
+4. ${quoteResponseCopy}
+5. Event staffing is billed per event. TempGuru Pro is a separate subscription offer.
 
 A submitted request is **not** a reservation or a contract.
 
@@ -1154,7 +1155,7 @@ itself is read-only.
 ## What happens after buyer submission
 
 1. The website sends the buyer-submitted request to TempGuru's CRM or durable fallback intake and returns a \`TG-XXXXXX\` reference. Retain it.
-2. TempGuru reviews the submission and replies with next steps. Once scope and rates are approved, the **24-48 hour window is an availability response**, not a completed roster; a written quote is binding only once TempGuru issues it.
+2. ${quoteResponseCopy}
 3. **No payment** until the buyer approves the quote. A submitted request is **not** a reservation or a contract.
 4. Do not poll automatically. If the buyer asks whether the request arrived, call \`get_quote_request_status\` with the TG reference returned by the website; received/queued status is not a booking confirmation.
 

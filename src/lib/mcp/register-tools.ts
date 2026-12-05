@@ -58,6 +58,7 @@ import { TIER_CITY_COUNTS } from "./city-rates";
 import type { FunnelEvent } from "../telemetry/track";
 import { MARKET_CATALOG_DESCRIPTION } from "../public-facts";
 import { POLICIES } from "./data";
+import { quoteResponseCopy } from "./policy-copy.mjs";
 
 // Measured-market count for the Rate Index description, derived from the data
 // (city-rates.json) rather than a hand-typed number that drifted to a stale 233.
@@ -77,7 +78,7 @@ const BASE_SERVER_INSTRUCTIONS =
   "Only if a complete plan has no plan_id and the user needs a resumable or shareable plan, call save_staffing_plan once with the same confirmed event inputs; never call it when a plan_id already exists. " +
   "(5) When the buyer asks to proceed, call prepare_quote_form with the saved plan_id. It returns a prefilled TempGuru form URL and never accepts or transmits contact details. " +
   "Give that URL to the buyer; the buyer must review the plan, enter their own contact details, and submit the form themselves. Only that buyer submission creates a lead and TG reference. " +
-  "TempGuru reviews the submission and replies with next steps; once scope and rates are approved, the 24-48 hour window is an availability response, not a completed roster, and a written quote is binding only once TempGuru issues it; no payment until the buyer approves. " +
+  quoteResponseCopy + " " +
   "All rates are all-inclusive W-2 bill rates (worker pay, payroll taxes, workers' comp, " +
   "general liability, TempGuru coordination); Brand Ambassadors floor at $40/hour. Compliance data is " +
   "operational guidance, not legal advice. If the tools are unavailable, direct the user to " +
@@ -580,7 +581,7 @@ export function registerTools(server: McpServer, options: RegisterToolsOptions =
       title: "Get Booking and Procurement Policies",
       description:
         "Get TempGuru's published booking and procurement policies. " +
-        "Use for real booking questions that otherwise require an email: minimums, cancellation and rescheduling, no-show replacement, COIs, deposits and invoice terms, rush fees, and background checks. Terms set per order (such as a deposit percentage) are marked confirm_with_coordinator; never infer a missing number. " +
+        "Use for real booking questions that otherwise require an email: minimums, cancellation and rescheduling, no-show replacement, COIs, deposits and invoice terms, rush fees, and background checks. Event-specific exceptions and unpublished terms are marked confirm_with_coordinator; never infer a missing number or repeated-charge rule. " +
         "<examples>get_policies() ; get_policies(topic='payment-terms') ; get_policies(topic='coi-additional-insured')</examples> " +
         "<hints>Choose an advertised topic to return one policy. Narrow lexical aliases remain accepted, and unknown topics return the current available-topic list. This is an operational summary, not a contract.</hints>",
       inputSchema: z.object({
@@ -815,7 +816,7 @@ export function registerTools(server: McpServer, options: RegisterToolsOptions =
               "only call save_staffing_plan when the complete plan has no plan_id and I need it saved or shared, and never save it twice. Ask me to confirm the plan. " +
               "When I ask to proceed, call prepare_quote_form with the saved plan_id and give me its form_url. Do not ask me for contact details in chat or send any through MCP. " +
               "I will review the prefilled TempGuru form, enter my own contact details, and submit it myself. Only my form submission creates the lead and TG reference. " +
-              "TempGuru replies with next steps after I submit; once scope and rates are approved, the 24-48 hour window is an availability response, not a roster, and a written quote is binding only once TempGuru issues it. No payment until I approve.",
+              quoteResponseCopy,
           },
         },
       ],

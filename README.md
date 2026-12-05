@@ -276,7 +276,7 @@ after buyer submission. The catalog is the same data published on tempguru.co.
 
 ### What kinds of events does TempGuru staff?
 
-Conventions, conferences, trade shows, festivals, concerts, sporting and stadium events, corporate events, and brand activations. Single events and multi-city programs both supported, multi-city gets one vendor relationship, one contract, and one invoice per city per week, with TempGuru managing the coordination. Use `get_roles` to see the role catalog (brand ambassadors, registration, ushers, hospitality, setup/breakdown, more).
+Conventions, conferences, trade shows, festivals, concerts, sporting and stadium events, corporate events, and brand activations. Single events and multi-city programs both supported, with one vendor relationship, one contract and TempGuru managing the coordination. Read `get_policies` (`payment-terms`) for current invoice grouping and payment terms. Use `get_roles` to see the role catalog (brand ambassadors, registration, ushers, hospitality, setup/breakdown, more).
 
 ### Does TempGuru handle international events?
 

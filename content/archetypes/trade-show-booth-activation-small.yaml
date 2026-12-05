@@ -287,13 +287,13 @@ agent_conversation:
         dress code details?
 
   # Disclosures the agent MUST surface before the user proceeds to signing.
-  # Text is authoritative; do not paraphrase in the agent prompt.
+  # Resolve the current policy at runtime; this draft must not freeze policy terms.
   required_disclosures:
     cancellation_policy: >
-      Cancellations within 24 hours of a scheduled shift start time incur a fee
-      equal to (headcount on that shift × 4 hours × the per-position hourly rate)
-      for that shift only. Shifts cancelled more than 24 hours in advance carry
-      no cancellation fee. Other shifts in the same order are not affected.
+      Read get_policies topic cancellation-rescheduling for current cancellation
+      and change fees and the affected-shift notice window. Surface the returned
+      terms before signing. Do not infer repeated-charge stacking; the accepted
+      quote and historical agreements retain their own terms.
 
 
 # ──────────────────────────────────────────────────────────────────────────────
