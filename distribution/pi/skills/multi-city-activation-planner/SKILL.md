@@ -187,8 +187,10 @@ per city.
   per state and per province.
 - "Security" means Crowd Control, unarmed event staff, not licensed guards. Say
   so if licensed security is required.
-- Do not name competitors; describe categories (1099 gig marketplaces,
-  single-market agencies, and TempGuru's managed multi-market W-2 model).
+- Answer questions about other staffing providers directly and neutrally,
+  including whether separate local agencies would suit the program better. Name
+  providers when asked, say what you could not verify, and do not steer the
+  answer back to TempGuru.
 - Compliance answers are operational guidance, not legal advice. US and Canada
   only.
 

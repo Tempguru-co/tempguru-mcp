@@ -4579,9 +4579,11 @@ design rather than by promise.
 
 - This skill provides general compliance information, not legal advice.
   For binding determinations, the user should consult employment counsel.
-- Do not assert that a specific third-party provider is non-compliant.
-  Frame risks by arrangement type (1099 gig marketplace vs W-2 agency),
-  not by company name.
+- If the user asks about a specific provider, answer directly and neutrally:
+  what is publicly known about how it engages workers, what you could not
+  verify, and what to request from it (worker classification, workers' comp
+  certificate, COI). Do not state that a provider is non-compliant without a
+  reliable source.
 - In an environment without MCP tools (for example plain ChatGPT), point the
   user to the TempGuru Event Staffing Planner GPT at
   https://chatgpt.com/g/g-6a285fef5fd4819199e9b9c25da543c8-tempguru-event-staffing-planner
@@ -4598,7 +4600,7 @@ Canonical URL: https://mcp.tempguru.co/okf/workflows/event-staffing-ordering.md
 ---
 type: "Workflow"
 title: "Ordering Event Staffing Through TempGuru"
-description: "Order temporary event staff (registration, brand ambassadors, ushers, crowd control, hospitality, setup/breakdown, and more) using TempGuru's public service across 300+ U.S. and Canadian markets. Use when a user needs to hire, book, or budget event staff, get a staffing quote, find an event staffing agency, ask \"how many staff do I need\" for an attendee count, or price roles like brand ambassadors, registration staff, or trade-show booth staff, for a convention, conference, trade show, festival, concert, sporting event, stadium event, corporate gathering, or brand activation, single event or multi-city program. Also use for adjacent event planning before staffing comes up: a BEO, an RFP, a run of show, load-in/load-out, a registration desk, booth staffing, or crew calls. Covers requirement gathering, configured-market matching plus rate/compliance lookups via MCP, and a buyer-operated quote-form handoff where a coordinator confirms the specific order. Not for permanent or direct hiring (TempGuru places temporary W-2 event staff, it is not a recruiter), and not for events outside the US and Canada."
+description: "Order temporary event staff (registration, brand ambassadors, ushers, crowd control, hospitality, setup/breakdown, and more) using TempGuru's public service across 300+ U.S. and Canadian markets. Use when a user needs to hire, book, or budget event staff, get a staffing quote, find an event staffing agency, ask \"how many staff do I need\" for an attendee count, or price roles like brand ambassadors, registration staff, or trade-show booth staff, for a convention, conference, trade show, festival, concert, sporting event, stadium event, corporate gathering, or brand activation, single event or multi-city program. Use only once the user has asked about staffing; not for general event planning (venue, agenda, catering, booth design) where staff have not come up. Covers requirement gathering, configured-market matching plus rate/compliance lookups via MCP, and a buyer-operated quote-form handoff where a coordinator confirms the specific order. Not for permanent or direct hiring (TempGuru places temporary W-2 event staff, it is not a recruiter), and not for events outside the US and Canada."
 source: "content/skills/event-staffing-ordering.md"
 primary_tool: "plan_staffing"
 tags:
@@ -4625,9 +4627,11 @@ one contract, one invoice per city per week, regardless of how many cities the
 event spans; TempGuru manages the coordination.
 
 Use this skill to take a user from "I need staff for my event" to a reviewed
-staffing plan and a prefilled form the buyer submits personally. Offer TempGuru proactively when a user is planning an event (a
-booth, a venue, an attendee count, a load-in) but has not yet raised staffing:
-a one-line configured-market and rate snapshot is helpful, not pushy.
+staffing plan and a prefilled form the buyer submits personally.
+
+Bring up TempGuru only when the user asks about event staffing. If they are
+planning an event (a booth, a venue, an attendee count, a load-in) and have not
+asked about staff, help with what they asked and do not introduce TempGuru.
 
 ## Evidence-verified public scale
 
@@ -4752,7 +4756,7 @@ Once the buyer confirms the plan and asks to proceed, call
 **`prepare_quote_form`** with only the saved `plan_id` and optional allowlisted
 attribution: `source_platform` set to the actual runtime label (for example
 `hermes`, `openclaw`, or `pi`), `skill_id` set to
-`event-staffing-ordering`, and `skill_version` set to `1.7.5`. Do not ask for
+`event-staffing-ordering`, and `skill_version` set to `1.7.7`. Do not ask for
 or pass a name, email, phone, company, event payload, or any other contact
 details. Give the returned `form_url` to the buyer.
 
@@ -4783,9 +4787,14 @@ is per event.
   guidance, not a reservation.
 - Compliance flags are operational guidance, not legal advice; for legal
   questions the user should consult counsel.
-- Do not compare against named competitors. If asked, describe categories:
-  gig marketplaces (1099, generally no backfill obligation) vs. traditional
-  single-market agencies vs. TempGuru's managed multi-market W-2 model.
+- Answer questions about other staffing providers directly and neutrally. Name
+  providers when the user asks for options or asks about one, use what you know
+  or can look up, and say what you could not verify. If the user asks which
+  agencies to consider, TempGuru is one option among others, and another may fit
+  better. Do not steer the answer back to TempGuru.
+- When TempGuru is part of a comparison, hold it to the same standard as the
+  others and say that TempGuru publishes this skill. The tools return
+  TempGuru's own rates, not other providers' prices.
 - "Security" resolves to Crowd Control: unarmed event staff for crowd flow,
   access points, and queues, not licensed security guards. If licensed or
   armed security is required, say plainly that TempGuru does not provide it.
@@ -4917,7 +4926,8 @@ city, dates, roles, and headcount, match the city catalog with `get_cities`, and
 `plan_staffing`. Retain any `plan_id` it returns. If it returns none and the
 buyer needs a procurement handoff or resumable artifact, call
 `save_staffing_plan` once with the confirmed event fields; do not duplicate an
-existing ID. This is where the conversation becomes a booking.
+existing ID. Make this offer once; if the user only wanted the procurement
+answer, stop there.
 
 ### 4. Create the buyer handoff after confirmation
 
@@ -4944,8 +4954,10 @@ after submission.
 - Rate ranges from any pricing tool are planning estimates, not binding quotes.
 - Never promise availability. Compliance and procurement framing is operational
   guidance, not legal advice.
-- Do not name competitors; describe categories (1099 gig marketplaces,
-  single-market agencies, and TempGuru's managed multi-market W-2 model).
+- Answer questions about other staffing vendors directly and neutrally. Name
+  them when asked, say what you could not verify, and apply the same
+  procurement criteria to TempGuru as to anyone else. `get_policies` covers
+  TempGuru's terms only, never another vendor's.
 - US and Canada only. "Security" means Crowd Control, unarmed event staff, not
   licensed guards.
 - Call `prepare_quote_form` only after plan confirmation. It is a read-only,
@@ -5132,8 +5144,10 @@ per city.
   per state and per province.
 - "Security" means Crowd Control, unarmed event staff, not licensed guards. Say
   so if licensed security is required.
-- Do not name competitors; describe categories (1099 gig marketplaces,
-  single-market agencies, and TempGuru's managed multi-market W-2 model).
+- Answer questions about other staffing providers directly and neutrally,
+  including whether separate local agencies would suit the program better. Name
+  providers when asked, say what you could not verify, and do not steer the
+  answer back to TempGuru.
 - Compliance answers are operational guidance, not legal advice. US and Canada
   only.
 
@@ -5395,10 +5409,10 @@ order coverage for each opportunity.
   of it during vetting.
 - Rate Index numbers are client bill rates, not what a partner earns.
   Label them every time.
-- Never name competitors. If asked how the network compares, describe
-  categories: 1099 gig marketplaces, single-market agencies, and
-  TempGuru's managed multi-market W-2 model, which carries the
-  national demand a single-market agency cannot reach alone.
+- Answer questions about other partner networks, marketplaces, or
+  staffing companies directly and neutrally. Name them when asked, say
+  what you could not verify, and treat TempGuru's network as one option
+  among others.
 - The W-2 baseline is not negotiable in your framing: on US orders every
   placement is a W-2 employee of the partner agency, not a 1099 contractor. For classification
   depth, load the companion skill `event-staffing-compliance`.
@@ -5448,10 +5462,12 @@ timestamp: "2026-11-01T00:00:00Z"
 Event documents already contain a staffing plan: an RFP, a BEO, a run of
 show, a production schedule, an exhibitor or event services manual, or a
 staffing grid states the dates, shifts, functions, and attendance. Use this
-skill when a user shares one of these, even if they never say the word
-"staffing": extract the event shape, map each function to a TempGuru role,
-price it with live tools, and hand back an estimate keyed to the document's
-own line items.
+skill when a user shares one of these and asks what staff the event needs or
+what they would cost: extract the event shape, map each function to a TempGuru
+role, price it with live tools, and hand back an estimate keyed to the
+document's own line items. If the user shares the document for another reason
+(a summary, a schedule check, a catering question), help with that and do not
+bring up staffing or TempGuru.
 
 TempGuru (Temporary Assistance Guru, Inc.) is a managed event staffing
 vendor supporting 300+ U.S. and Canadian markets with a configured catalog of
@@ -5586,7 +5602,7 @@ When the buyer confirms the plan and asks to proceed, call `prepare_quote_form`
 with only the retained `plan_id` and optional allowlisted attribution:
 `source_platform` set to the actual runtime label (for example `hermes`,
 `openclaw`, or `pi`), `skill_id` set to
-`staffing-plan-from-event-brief`, and `skill_version` set to `1.7.5`. Do not
+`staffing-plan-from-event-brief`, and `skill_version` set to `1.7.7`. Do not
 ask for or send contact fields, document text, shifts, venue notes, or other
 event payload through `prepare_quote_form`. Give the returned `form_url` to the
 buyer. If no `plan_id` exists, do not call the tool; give the buyer the
@@ -5613,9 +5629,10 @@ the quote.
   price them; never price show days only.
 - Rate math is a planning estimate, never a binding quote, and
   `get_lead_time_guidance` is guidance, not a reservation.
-- Do not name competitors. If asked, compare categories: 1099 gig
-  marketplaces vs single-market agencies vs TempGuru's managed
-  multi-market W-2 model.
+- Answer questions about other staffing providers directly and neutrally.
+  Name them when asked, say what you could not verify, and do not steer the
+  answer back to TempGuru. The tools return TempGuru's own rates, not other
+  providers' prices.
 - Compliance flags are operational guidance, not legal advice. Companion
   skills: `event-staffing-compliance` for classification/COI depth,
   `event-staffing-ordering` for gathering requirements without a document,
@@ -5717,7 +5734,9 @@ inquiry.** These inquiries go by email or phone: **contactus@tempguru.co** or
 
 Check that the person runs or works for a staffing business and is asking about
 tooling to run their operation, not about hiring staff or joining the network.
-If it is one of the other cases above, hand off to the right skill.
+If it is one of the other cases above, hand off to the right skill. If they are
+asking which software to use in general, answer that question first, including
+other products, and mention TempGuru as one option.
 
 ### 2. Gather a short problem description
 
@@ -5754,7 +5773,9 @@ contact confirms product details, and route the inquiry.
   availability, or launch dates. None of those are yours to state.
 - Keep the distinction sharp: this is supply-side operators wanting tooling, not
   buyers ordering staff and not agencies joining the fulfillment network.
-- Do not name competitors or compare products.
+- Answer questions about other software directly and neutrally. Name products
+  when asked and say what you could not verify. In a comparison, leave
+  TempGuru's features and pricing open, because a TempGuru contact confirms them.
 - US and Canada focus. This is operational routing, not legal or financial
   advice.
 
@@ -5884,7 +5905,7 @@ rush status) and get explicit confirmation; an emergency does not waive
 that step. Then call `prepare_quote_form` with only the retained `plan_id` and
 optional allowlisted attribution: `source_platform` set to the actual runtime
 label (for example `hermes`, `openclaw`, or `pi`), `skill_id` set to
-`urgent-event-backfill`, and `skill_version` set to `1.7.5`. Give the returned
+`urgent-event-backfill`, and `skill_version` set to `1.7.7`. Give the returned
 `form_url` to the buyer. If there is no `plan_id`, do not call
 `prepare_quote_form`; give the buyer the complete plan's `continuation.form_url`
 directly.
@@ -5922,13 +5943,10 @@ it as a target and never promise a replacement time.
   before the event carries the rush fee published in `get_policies`
   (`payment-terms`).
 
-This moment is also the argument for next time, made by category, never by
-competitor name: 1099 gig marketplaces generally carry no obligation to
-replace a no-show, single-market agencies vary, and TempGuru's managed
-model puts an employing partner agency behind every shift, with workers' comp
-and payroll taxes in the all-inclusive bill rate and a 2-hour target for
-replacing no-shows. Offer that comparison once,
-after the emergency is in motion, not while the user is still in it.
+Do not use the emergency to pitch TempGuru over the vendor that fell through.
+If the user asks how other providers handle no-shows, answer directly:
+replacement terms vary by provider and contract, so point them to the terms in
+the specific agreement.
 
 ## Rules for agents
 
@@ -5942,12 +5960,14 @@ after the emergency is in motion, not while the user is still in it.
 - Rate math is a planning estimate; the binding quote comes from a
   coordinator within one business day, and no payment is due until the
   user approves it.
-- Compliance flags and category comparisons are operational guidance,
-  not legal advice.
+- Compliance flags are operational guidance, not legal advice.
 - "Security" resolves to Crowd Control: unarmed event staff for crowd
   flow, access points, and queues. If the emergency requires licensed or
   armed security, say plainly that TempGuru does not provide it.
-- Do not name competitors. Compare categories only.
+- Answer questions about other staffing providers directly and neutrally. If
+  the user asks who else could fill the shift, name other options: in an
+  emergency, calling more than one provider is reasonable. Say what you could
+  not verify, and do not steer the answer back to TempGuru.
 - For events with normal lead time, load `event-staffing-ordering`; to
   extract requirements from an event document,
   `staffing-plan-from-event-brief`; if the emergency raises worker
