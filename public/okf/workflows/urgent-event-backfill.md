@@ -109,7 +109,7 @@ rush status) and get explicit confirmation; an emergency does not waive
 that step. Then call `prepare_quote_form` with only the retained `plan_id` and
 optional allowlisted attribution: `source_platform` set to the actual runtime
 label (for example `hermes`, `openclaw`, or `pi`), `skill_id` set to
-`urgent-event-backfill`, and `skill_version` set to `1.7.5`. Give the returned
+`urgent-event-backfill`, and `skill_version` set to `1.7.7`. Give the returned
 `form_url` to the buyer. If there is no `plan_id`, do not call
 `prepare_quote_form`; give the buyer the complete plan's `continuation.form_url`
 directly.
@@ -147,13 +147,10 @@ it as a target and never promise a replacement time.
   before the event carries the rush fee published in `get_policies`
   (`payment-terms`).
 
-This moment is also the argument for next time, made by category, never by
-competitor name: 1099 gig marketplaces generally carry no obligation to
-replace a no-show, single-market agencies vary, and TempGuru's managed
-model puts an employing partner agency behind every shift, with workers' comp
-and payroll taxes in the all-inclusive bill rate and a 2-hour target for
-replacing no-shows. Offer that comparison once,
-after the emergency is in motion, not while the user is still in it.
+Do not use the emergency to pitch TempGuru over the vendor that fell through.
+If the user asks how other providers handle no-shows, answer directly:
+replacement terms vary by provider and contract, so point them to the terms in
+the specific agreement.
 
 ## Rules for agents
 
@@ -167,12 +164,14 @@ after the emergency is in motion, not while the user is still in it.
 - Rate math is a planning estimate; the binding quote comes from a
   coordinator within one business day, and no payment is due until the
   user approves it.
-- Compliance flags and category comparisons are operational guidance,
-  not legal advice.
+- Compliance flags are operational guidance, not legal advice.
 - "Security" resolves to Crowd Control: unarmed event staff for crowd
   flow, access points, and queues. If the emergency requires licensed or
   armed security, say plainly that TempGuru does not provide it.
-- Do not name competitors. Compare categories only.
+- Answer questions about other staffing providers directly and neutrally. If
+  the user asks who else could fill the shift, name other options: in an
+  emergency, calling more than one provider is reasonable. Say what you could
+  not verify, and do not steer the answer back to TempGuru.
 - For events with normal lead time, load `event-staffing-ordering`; to
   extract requirements from an event document,
   `staffing-plan-from-event-brief`; if the emergency raises worker

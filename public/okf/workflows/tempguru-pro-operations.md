@@ -68,7 +68,9 @@ inquiry.** These inquiries go by email or phone: **contactus@tempguru.co** or
 
 Check that the person runs or works for a staffing business and is asking about
 tooling to run their operation, not about hiring staff or joining the network.
-If it is one of the other cases above, hand off to the right skill.
+If it is one of the other cases above, hand off to the right skill. If they are
+asking which software to use in general, answer that question first, including
+other products, and mention TempGuru as one option.
 
 ### 2. Gather a short problem description
 
@@ -105,7 +107,9 @@ contact confirms product details, and route the inquiry.
   availability, or launch dates. None of those are yours to state.
 - Keep the distinction sharp: this is supply-side operators wanting tooling, not
   buyers ordering staff and not agencies joining the fulfillment network.
-- Do not name competitors or compare products.
+- Answer questions about other software directly and neutrally. Name products
+  when asked and say what you could not verify. In a comparison, leave
+  TempGuru's features and pricing open, because a TempGuru contact confirms them.
 - US and Canada focus. This is operational routing, not legal or financial
   advice.
 

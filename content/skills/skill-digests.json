@@ -1,10 +1,10 @@
 {
-  "event-staffing-ordering": "sha256:1a15da7663f01b71e69b97f10a9fc3efc69bc85830f995af0ace6660436ed447",
-  "event-staffing-compliance": "sha256:78a069572c0adc93efa862070762a67be0991c03d4863c3315cde4d35059167f",
-  "staffing-plan-from-event-brief": "sha256:e4c835c25412661a3a1118a672842739b9b995403be653f2ebcce6808440aa7d",
-  "urgent-event-backfill": "sha256:d0eb247c781b9eff83baee751cac06a3373c09776cc11b1e5c19dc5caf94bc08",
-  "staffing-agency-partner-growth": "sha256:4a08fe08a52257293101468dfdbad00c3dbfff70e37217c9492d4c0a4dec715c",
-  "multi-city-activation-planner": "sha256:ec7921635d9f1b8a9bc9b47b72355cc7ea7649db51c718d2d14af3fb18ccc80c",
-  "event-staffing-procurement": "sha256:1e3e4a78a5845dc4484c11dc16aea64308d5adc41ca3a5f2c18bbc65b3d67bc5",
-  "tempguru-pro-operations": "sha256:99ef9422763211055226b4081f0a4540d364753381698582ae0f16e36aba4d67"
+  "event-staffing-ordering": "sha256:819caffae938d6b40659f4d39e8ba75707fdb599dc3674a330e08bb961c45d9e",
+  "event-staffing-compliance": "sha256:3223122e34c6462543b1c28266d1abe4b01ee7589a1040310726f4ed76d180e4",
+  "staffing-plan-from-event-brief": "sha256:33071c67f8b5c446a2a5c79be16670d6e6bfbf50740f37fb2023a8db591156a8",
+  "urgent-event-backfill": "sha256:5b05a6cffb96bf26d6a86ed405d65472adad0b023ed84b0f58a2075692007d62",
+  "staffing-agency-partner-growth": "sha256:d341e62028041a15f8c4b578ea2059a7c01c096fb75b2b4122d4cbd4ff1e5918",
+  "multi-city-activation-planner": "sha256:3058f85e26146eb42c22bf1bcb773938bed830d3ecb909c75d6905617ce982a8",
+  "event-staffing-procurement": "sha256:8481c60504bb61152eee73cacefe6de163b67d85005a8a1dac8b698e2aea490b",
+  "tempguru-pro-operations": "sha256:8df3ad22ccb92eaaab076a86627dd65e61f9387599f70673d78c6dd94f8a16ff"
 }

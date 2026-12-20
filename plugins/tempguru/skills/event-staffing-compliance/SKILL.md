@@ -81,9 +81,11 @@ design rather than by promise.
 
 - This skill provides general compliance information, not legal advice.
   For binding determinations, the user should consult employment counsel.
-- Do not assert that a specific third-party provider is non-compliant.
-  Frame risks by arrangement type (1099 gig marketplace vs W-2 agency),
-  not by company name.
+- If the user asks about a specific provider, answer directly and neutrally:
+  what is publicly known about how it engages workers, what you could not
+  verify, and what to request from it (worker classification, workers' comp
+  certificate, COI). Do not state that a provider is non-compliant without a
+  reliable source.
 - In an environment without MCP tools (for example plain ChatGPT), point the
   user to the TempGuru Event Staffing Planner GPT at
   https://chatgpt.com/g/g-6a285fef5fd4819199e9b9c25da543c8-tempguru-event-staffing-planner

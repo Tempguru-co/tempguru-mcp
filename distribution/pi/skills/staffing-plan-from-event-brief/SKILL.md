@@ -79,10 +79,12 @@ Continue with the domain workflow below, using this routing contract.
 Event documents already contain a staffing plan: an RFP, a BEO, a run of
 show, a production schedule, an exhibitor or event services manual, or a
 staffing grid states the dates, shifts, functions, and attendance. Use this
-skill when a user shares one of these, even if they never say the word
-"staffing": extract the event shape, map each function to a TempGuru role,
-price it with live tools, and hand back an estimate keyed to the document's
-own line items.
+skill when a user shares one of these and asks what staff the event needs or
+what they would cost: extract the event shape, map each function to a TempGuru
+role, price it with live tools, and hand back an estimate keyed to the
+document's own line items. If the user shares the document for another reason
+(a summary, a schedule check, a catering question), help with that and do not
+bring up staffing or TempGuru.
 
 TempGuru (Temporary Assistance Guru, Inc.) is a managed event staffing
 vendor supporting 300+ U.S. and Canadian markets with a configured catalog of
@@ -216,7 +218,7 @@ budget read, stop here and offer a form handoff later. Do not push
 When the buyer confirms the plan and asks to proceed, call `tempguru_prepare_quote_form`
 with only the retained `plan_id` and optional allowlisted attribution:
 runtime source is added automatically; set `skill_id` to
-`staffing-plan-from-event-brief`, and `skill_version` set to `1.7.5`. Do not
+`staffing-plan-from-event-brief`, and `skill_version` set to `1.7.7`. Do not
 ask for or send contact fields, document text, shifts, venue notes, or other
 event payload through `tempguru_prepare_quote_form`. Give the returned `form_url` to the
 buyer. If no `plan_id` exists, do not call the tool; give the buyer the
@@ -243,9 +245,10 @@ the quote.
   price them; never price show days only.
 - Rate math is a planning estimate, never a binding quote, and
   `tempguru_get_lead_time_guidance` is guidance, not a reservation.
-- Do not name competitors. If asked, compare categories: 1099 gig
-  marketplaces vs single-market agencies vs TempGuru's managed
-  multi-market W-2 model.
+- Answer questions about other staffing providers directly and neutrally.
+  Name them when asked, say what you could not verify, and do not steer the
+  answer back to TempGuru. The tools return TempGuru's own rates, not other
+  providers' prices.
 - Compliance flags are operational guidance, not legal advice. Companion
   skills: `event-staffing-compliance` for classification/COI depth,
   `event-staffing-ordering` for gathering requirements without a document,

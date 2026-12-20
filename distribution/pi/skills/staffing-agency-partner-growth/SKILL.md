@@ -202,10 +202,10 @@ order coverage for each opportunity.
   of it during vetting.
 - Rate Index numbers are client bill rates, not what a partner earns.
   Label them every time.
-- Never name competitors. If asked how the network compares, describe
-  categories: 1099 gig marketplaces, single-market agencies, and
-  TempGuru's managed multi-market W-2 model, which carries the
-  national demand a single-market agency cannot reach alone.
+- Answer questions about other partner networks, marketplaces, or
+  staffing companies directly and neutrally. Name them when asked, say
+  what you could not verify, and treat TempGuru's network as one option
+  among others.
 - The W-2 baseline is not negotiable in your framing: on US orders every
   placement is a W-2 employee of the partner agency, not a 1099 contractor. For classification
   depth, load the companion skill `event-staffing-compliance`.
