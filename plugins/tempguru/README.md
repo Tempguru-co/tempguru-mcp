@@ -13,14 +13,6 @@ vetted local partner agencies. On accepted Canadian orders, workers are
 employed locally by the assigned partner agency under applicable Canadian
 employment and payroll rules.
 
-## Install
-
-In Claude Code:
-
-```
-/plugin install tempguru --marketplace Tempguru-co/tempguru-mcp
-```
-
 ## What the plugin adds
 
 - **The TempGuru MCP server** at `https://mcp.tempguru.co/mcp` (no sign-in).
@@ -75,8 +67,8 @@ own prices, not a neutral market survey of other providers.
 
 ## Data the plugin sends
 
-The plugin contains no hooks, scripts, or local code, and installs nothing. It
-talks to one service, TempGuru's MCP server at `https://mcp.tempguru.co/mcp`:
+The plugin runs no code on your computer and adds nothing to it. It talks to
+one service, TempGuru's MCP server at `https://mcp.tempguru.co/mcp`:
 
 - **Sent:** the planning details you or Claude provide, such as city, event
   dates, event type, attendee count, roles, headcount, shift hours, state, a
