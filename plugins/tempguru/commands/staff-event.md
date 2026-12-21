@@ -3,7 +3,7 @@ description: Build a complete event staffing plan (configured-market match, W-2 
 argument-hint: [city, date, roles and headcount]
 ---
 
-Help me staff an event. Details so far: $ARGUMENTS
+Help me staff an event, starting from any details I typed after this command.
 
 Use the TempGuru tools, in this order:
 
