@@ -143,8 +143,7 @@ if (!SKILL_ATTRIBUTION_VERSION || !/^\d+\.\d+\.\d+$/.test(SKILL_ATTRIBUTION_VERS
 // Promotional offers (codes, discounts) stay out of everything a model reads:
 // Anthropic's connector review rejects tool text that promotes products and
 // services, and OpenAI's plugin guidelines forbid advertising discounts or
-// promotions. The only sanctioned AGENT5 use is the human quote-form prefill
-// in src/lib/mcp/published-offer.ts. Runtime text (server instructions, tool
+// promotions. AGENT5 ended 2026-12-31. Runtime text (server instructions, tool
 // descriptions and results) is covered by the unit tests and evals; this gate
 // scans the generated and uploaded agent knowledge.
 if (POLICY_TOPICS.includes("offers")) {
@@ -177,14 +176,6 @@ for (const path of agentKnowledgeFiles) {
   if (PROMOTIONAL_OFFER_COPY.test(read(path))) {
     errors.push(`${path}: promotional offer copy (AGENT5) in agent-facing knowledge`);
   }
-}
-if (
-  Date.now() >= Date.parse("2027-01-01T05:00:00.000Z") &&
-  existsSync(join(root, "src/lib/mcp/published-offer.ts"))
-) {
-  errors.push(
-    "AGENT5 expired after 2026-12-31: delete src/lib/mcp/published-offer.ts and its quote-form prefill caller in src/app/request-quote/page.tsx in one change",
-  );
 }
 
 // cities.json carries a convenience summary used by generators. Derive the

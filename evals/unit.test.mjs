@@ -345,7 +345,6 @@ const {
   queryPolicies,
   policyQueryTelemetryStatus,
 } = await load("src/lib/mcp/queries.ts");
-const offerContract = await load("src/lib/mcp/published-offer.ts");
 const ussr = queryCities({ country: "USSR" });
 check("get_cities country=USSR is invalid_param, not all US markets", !ussr.ok && ussr.error.code === "invalid_param");
 const uk = queryCities({ country: "United Kingdom" });
@@ -435,8 +434,8 @@ for (const [alias, topic] of [
       && aliasResult.data.policies[0]?.topic === topic,
     JSON.stringify(aliasResult));
 }
-// Promotional offers (AGENT5) stay out of everything a model reads; the only
-// sanctioned use is the human quote-form prefill tested below.
+// Promotional offers (AGENT5, ended 2026-12-31) stay out of everything a model
+// reads and out of the human quote form.
 const PROMOTIONAL_OFFER_COPY = /\bAGENT5\b|first-order offer|% off (?:their|your) first order/i;
 const offerTopicMisses = ["offers", "offer", "AGENT5"].map((topic) => queryPolicies({ topic }));
 check("get_policies never serves a promotional offer to agents",
@@ -486,50 +485,21 @@ check("get_policies output schema accepts a clean miss and rejects contradictory
     }).success);
 
 const { getServerInstructions } = await load("src/lib/mcp/register-tools.ts");
-check("the human quote-form prefill keeps its inclusive 2026-12-31 expiry gate",
-  offerContract.isAgent5OfferActive(new Date("2027-01-01T04:59:59.999Z"))
-    && !offerContract.isAgent5OfferActive(new Date("2027-01-01T05:00:00.000Z")));
 check("server instructions carry no promotional offer copy",
   !PROMOTIONAL_OFFER_COPY.test(getServerInstructions())
     && !/discount|promo/i.test(getServerInstructions()),
   getServerInstructions());
-check("AGENT5 details prefill is bounded, idempotent, and expiry-aware",
-  offerContract.appendAgent5ToDetails("", new Date("2026-08-14T12:00:00Z")) === "AGENT5"
-    && offerContract.appendAgent5ToDetails("Needs ADA access", new Date("2026-08-14T12:00:00Z"))
-      === "Needs ADA access\n\nAGENT5"
-    && offerContract.appendAgent5ToDetails("agent5", new Date("2026-08-14T12:00:00Z")) === "agent5"
-    && offerContract.appendAgent5ToDetails("", new Date("2027-01-01T05:00:00Z")) === ""
-    && offerContract.appendAgent5ToDetails("AGENT5", new Date("2027-01-01T05:00:00Z")) === ""
-    && offerContract.appendAgent5ToDetails("Needs ADA access\n\nAGENT5", new Date("2027-01-01T05:00:00Z"))
-      === "Needs ADA access"
-    && offerContract.appendAgent5ToDetails("x".repeat(2_000), new Date("2026-08-14T12:00:00Z")).length === 2_000);
-const activeQuoteOfferDetails = offerContract.getAgent5QuoteDetailsPrefill(
-  { planRestored: true, utmCampaign: "quote-handoff" },
-  new Date("2026-08-14T12:00:00Z"),
-);
-check("verified buyer handoffs prefill uppercase AGENT5 only while the offer is active",
-  activeQuoteOfferDetails === "AGENT5"
-    && offerContract.getAgent5QuoteDetailsPrefill(
-      { planRestored: false, utmCampaign: "quote-handoff" },
-      new Date("2026-08-14T12:00:00Z"),
-    ) === ""
-    && offerContract.getAgent5QuoteDetailsPrefill(
-      { planRestored: true, utmCampaign: "other" },
-      new Date("2026-08-14T12:00:00Z"),
-    ) === ""
-    && offerContract.getAgent5QuoteDetailsPrefill(
-      { planRestored: true, utmCampaign: "quote-handoff" },
-      new Date("2027-01-01T05:00:00Z"),
-    ) === "");
 const quotePageSource = readFileSync(join(repoRoot, "src/app/request-quote/page.tsx"), "utf8");
 const quoteFormSource = readFileSync(
   join(repoRoot, "src/app/request-quote/quote-request-form.tsx"),
   "utf8",
 );
-check("verified handoff offer prefill is wired into the buyer-submitted details control",
-  quotePageSource.includes("specialRequirements: getAgent5QuoteDetailsPrefill({")
+check("quote form details start empty, carry no promotional offer, and still submit",
+  !PROMOTIONAL_OFFER_COPY.test(quotePageSource)
+    && !PROMOTIONAL_OFFER_COPY.test(quoteFormSource)
+    && !quotePageSource.includes("specialRequirements")
     && !quotePageSource.includes("details?: SearchValue")
-    && quoteFormSource.includes("defaultValue={initial.specialRequirements}")
+    && !quoteFormSource.includes("initial.specialRequirements")
     && quoteFormSource.includes('text("special_requirements")'));
 
 // ── plan_staffing: partial plans can't read as complete ──
@@ -2004,7 +1974,7 @@ try {
     utm_medium: "openclaw",
     utm_campaign: "quote-handoff",
     utm_content: "mcp",
-    special_requirements: activeQuoteOfferDetails,
+    special_requirements: "Needs ADA access",
   });
   const replayedDuplicate = await queueModule.createLead(queuedInput);
   const healthyNotionProperties = notionBodies[1]?.properties ?? {};
@@ -2029,7 +1999,7 @@ try {
       && webhookBodies[0]?.utm_campaign === "quote-handoff"
       && webhookBodies[0]?.utm_content === "mcp"
       && healthyCallNotes.includes("SPECIAL REQUIREMENTS")
-      && healthyCallNotes.includes("AGENT5"),
+      && healthyCallNotes.includes("Needs ADA access"),
     JSON.stringify({ healthyLead, healthyNotionProperties, webhook: webhookBodies[0] }));
   check("drained lead is idempotent and duplicate status advances to CRM received",
     healthyLead.success === true

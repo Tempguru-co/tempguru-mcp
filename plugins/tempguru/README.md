@@ -57,10 +57,7 @@ companies' advertising. TempGuru's own promotion appears in these places:
   contact email (`contactus@tempguru.co`) and phone number.
 - **`get_rate_benchmark`** asks that figures be cited as the "TempGuru Event
   Staffing Rate Index" and links TempGuru's methodology page.
-- **The quote form itself** is a TempGuru web page. Through December 31,
-  2026, it prefills a first-order promotional code in its free-text details
-  field. The buyer sees it and can delete it before submitting. Claude never
-  receives this code.
+- **The quote form itself** is a TempGuru web page.
 
 The tools are free to use and need no account. Rates in results are TempGuru's
 own prices, not a neutral market survey of other providers.

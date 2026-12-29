@@ -22,9 +22,8 @@ const POLICIES = JSON.parse(
   readFileSync(new URL("../content/mcp-data/policies.json", import.meta.url), "utf8"),
 );
 const POLICY_TOPICS = POLICIES.policies.map((policy) => policy.topic);
-// Promotional offers (codes, discounts) stay out of everything a model reads;
-// the only sanctioned AGENT5 use is the human quote-form prefill. See
-// src/lib/mcp/published-offer.ts and scripts/check-submissions.mjs.
+// Promotional offers (codes, discounts) stay out of everything a model reads.
+// AGENT5 ended 2026-12-31. See scripts/check-submissions.mjs.
 const PROMOTIONAL_OFFER_COPY = /\bAGENT5\b|first-order offer|% off (?:their|your) first order/i;
 if (POLICY_TOPICS.includes("offers")) {
   throw new Error("policies.json publishes a promotional offers topic to agents");

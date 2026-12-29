@@ -85,7 +85,7 @@ const BASE_SERVER_INSTRUCTIONS =
 
 // Deliberately free of promotional copy (offers, codes, discounts): this text
 // enters the model's context in every conversation, and directory reviews
-// reject promotion in model-readable fields. See published-offer.ts.
+// reject promotion in model-readable fields.
 export function getServerInstructions(): string {
   return BASE_SERVER_INSTRUCTIONS;
 }
