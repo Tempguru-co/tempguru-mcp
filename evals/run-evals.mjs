@@ -21,8 +21,8 @@ const canonicalPolicyRows = JSON.parse(
   readFileSync(join(here, "..", "content", "mcp-data", "policies.json"), "utf-8"),
 ).policies;
 const canonicalPolicyTopics = canonicalPolicyRows.map((policy) => policy.topic);
-// Promotional offers (AGENT5) stay out of everything a model reads; only the
-// human quote-form prefill uses the code. See src/lib/mcp/published-offer.ts.
+// Promotional offers (AGENT5) stay out of everything a model reads.
+// See scripts/check-submissions.mjs.
 const PROMOTIONAL_OFFER_COPY = /\bAGENT5\b|first-order offer|% off (?:their|your) first order/i;
 // Golden cases may list `absent` markers that must NOT appear in the result.
 const presentMarkers = (c, text) => (c.absent ?? []).filter((marker) => text.includes(marker));

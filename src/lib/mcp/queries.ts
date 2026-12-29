@@ -643,7 +643,7 @@ const normalizePolicyTopic = (value: string) =>
 // Backward-compatible lexical aliases only. Do not map broad procurement
 // concepts (W-9, MSA, vendor onboarding, workers' comp) to a policy that does
 // not actually answer them. Promotional offers are not a policy topic here:
-// they stay out of every model-readable surface (see published-offer.ts), so
+// they stay out of every model-readable surface, so
 // "offer" or "agent5" returns the clean available-topics miss.
 const POLICY_TOPIC_ALIASES: Readonly<Record<string, string>> = Object.freeze({
   "minimum-hours": "minimum-booking-hours",

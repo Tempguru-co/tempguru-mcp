@@ -53,9 +53,10 @@ Inventory summary: **12 tools, 2 prompts, 8 resources**.
 > **Removal (`1.7.3`):** AGENT5 is removed from every
 > model-readable surface: server instructions, `get_policies` and its REST and
 > OpenAPI mirrors, the `plan_staffing` and `get_plan` notes, and the generated
-> OKF and llms knowledge. The code survives only as an editable prefill on the
-> human buyer form, which the model never sees. Drift gates now fail if offer
-> copy reappears in agent-facing text. See the optional removal note below.
+> OKF and llms knowledge. An editable prefill on the human buyer form remained
+> until the offer ended on December 31, 2026, and has since been removed. Drift
+> gates now fail if offer copy reappears in agent-facing text. See the optional
+> removal note below.
 
 Approved scale claim IDs: `tg-claim-markets-300-plus-v1`,
 `tg-claim-events-5000-plus-v1`, and
@@ -102,10 +103,8 @@ plugin submission's disclosure, description, or reviewer-notes field:
 > results in `get_cities`, `get_lead_time_guidance`, and `plan_staffing` link
 > TempGuru's coordinator form; `get_policies` and fallback text give TempGuru's
 > email and phone; `get_rate_benchmark` asks for citation as the TempGuru Rate
-> Index. Through December 31, 2026, the human quote form prefills a
-> first-order promotional code the buyer can delete; the model never sees it.
-> Results contain no affiliate links and no third-party advertising. The tools
-> are free and need no account.
+> Index. Results contain no affiliate links and no third-party advertising. The
+> tools are free and need no account.
 
 ## Exact tool inventory and annotations
 
@@ -240,8 +239,8 @@ Following up on our 2026-08-14 disclosure about the AGENT5 first-order offer:
 TempGuru MCP `1.7.3` removes it from everything the model reads.
 Server instructions, `get_policies`, the `plan_staffing` and `get_plan`
 results, and our published agent knowledge no longer mention any offer, code,
-or discount. The only remaining use is an editable prefill on the
-TempGuru-hosted buyer form, which the buyer sees and the model does not.
+or discount. The offer ended on December 31, 2026, and the
+TempGuru-hosted buyer form no longer prefills the code.
 
 There is no change to the connector's permissions, inventory, authentication,
 or non-PII buyer-form handoff. It remains `read_write` with 12 tools, 2
